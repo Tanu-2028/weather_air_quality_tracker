@@ -1,5 +1,7 @@
-async function load() {
-  const rows = await (await fetch("/api/history")).json();
+let chart;
+
+async function load(city = "Moradabad, IN") {
+  const rows = await (await fetch("/api/history?city=" + encodeURIComponent(city))).json();
   if (!rows.length) return;
   const d = rows[0];
   document.getElementById("updated").textContent = `${d.city} | ${d.recorded_at}`;
@@ -18,7 +20,8 @@ async function load() {
   box.style.background = color;
 
   const old = rows.reverse();
-  new Chart(document.getElementById("chart"), {
+  chart?.destroy();
+  chart = new Chart(document.getElementById("chart"), {
     type: "line",
     data: {
       labels: old.map(r => r.recorded_at.slice(5, 16)),
@@ -27,4 +30,14 @@ async function load() {
     }
   });
 }
+
+document.getElementById("search").onclick = async () => {
+  const name = document.getElementById("city").value.trim();
+  if (!name) return;
+  const res = await fetch("/api/search?name=" + encodeURIComponent(name));
+  const data = await res.json();
+  if (res.ok) load(data.city);
+  else alert(data.error);
+};
+
 load();

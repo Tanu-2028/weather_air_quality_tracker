@@ -8,3 +8,9 @@ precipitation FLOAT, wind_speed FLOAT,
 pm2_5 FLOAT, pm10 FLOAT, us_aqi INT,
 UNIQUE (city, recorded_at)
 );
+CREATE TABLE IF NOT EXISTS cities (
+    name VARCHAR(50) PRIMARY KEY,
+    latitude FLOAT,
+    longitude FLOAT
+);
+INSERT IGNORE INTO cities VALUES ('Moradabad, IN', 28.84, 78.77);
