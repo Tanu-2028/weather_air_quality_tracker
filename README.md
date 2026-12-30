@@ -1,6 +1,6 @@
 # Automated Weather & Air Quality Tracker
 
-Collects weather and air quality data for Moradabad every hour, stores it in MySQL and shows it on a web dashboard.
+Collects weather and air quality data for any searched city every hour, stores it in MySQL and shows it on a web dashboard.
 
 ## Features
 - Automated hourly data collection (Windows Task Scheduler)
